@@ -23,7 +23,8 @@ jobs:
       - name: Renderizar todos os vídeos
         run: |
           mkdir -p out
-          for id in $(npx remotion compositions --quiet); do
+          for id in $(npx remotion compositions --quiet 2>/dev/null | tr ' ' '\n' | grep -E '^[A-Za-z][A-Za-z0-9-]*$'); do
+            echo "Renderizando $id"
             npx remotion render "$id" "out/$id.mp4"
           done
       - uses: actions/upload-artifact@v4
