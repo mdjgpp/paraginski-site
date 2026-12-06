@@ -78,6 +78,19 @@ const Intro: React.FC = () => {
   );
 };
 
+const Stack: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ position: "absolute", left: 96, right: 96, top: 380, bottom: 300, display: "flex", flexDirection: "column", justifyContent: "center", gap: 44 }}>
+    {children}
+  </div>
+);
+
+const Eyebrow: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  return (
+    <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 32, letterSpacing: 9, color: C.accent, opacity: interpolate(frame, [0, 12], [0, 1], clamp) }}>{text}</div>
+  );
+};
+
 const Header: React.FC = () => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [0, 15], [0, 1], clamp);
@@ -103,51 +116,35 @@ const Word: React.FC<{ text: string; delay: number; color?: string }> = ({ text,
 // Cena 1: título + preço caindo até R$ 0,00
 const Headline: React.FC = () => {
   const frame = useCurrentFrame();
-  const words1 = ["Remédio", "de", "graça"];
-  const words2 = ["na", "farmácia", "do", "seu", "bairro"];
   const price = interpolate(frame, [40, 95], [89.9, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
   const priceTxt = "R$ " + price.toFixed(2).replace(".", ",");
   const lineW = interpolate(frame, [20, 50], [0, 160], { ...clamp, easing: Easing.out(Easing.cubic) });
   const done = frame > 95;
   const pop = interpolate(frame, [95, 102, 110], [1, 1.12, 1], clamp);
   return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", left: 96, top: 470, fontFamily: sans, fontWeight: 700, fontSize: 32, letterSpacing: 9, color: C.accent, opacity: interpolate(frame, [0, 12], [0, 1], clamp) }}>
-        FARMÁCIA POPULAR
+    <Stack>
+      <Eyebrow text="FARMÁCIA POPULAR" />
+      <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 104, lineHeight: 1.08 }}>
+        <div>
+          <Word text="Remédio" delay={4} />
+          <Word text="de" delay={9} />
+        </div>
+        <div>
+          <Word text="graça" delay={14} color={C.accent} />
+          <Word text="na" delay={19} />
+        </div>
+        <div>
+          <Word text="farmácia" delay={24} />
+        </div>
       </div>
-      <div style={{ position: "absolute", left: 96, top: 530, width: 900, fontFamily: serif, fontWeight: 700, fontSize: 108, lineHeight: 1.1 }}>
-        {words1.map((w, i) => (
-          <Word key={w} text={w} delay={4 + i * 5} color={w === "graça" ? C.accent : C.cream} />
-        ))}
-        <br />
-        {words2.map((w, i) => (
-          <Word key={w + i} text={w} delay={20 + i * 4} />
-        ))}
-      </div>
-      <div style={{ position: "absolute", left: 96, top: 930, width: lineW, height: 7, background: C.accent }} />
-      <div
-        style={{
-          position: "absolute",
-          left: 96,
-          top: 1010,
-          padding: "26px 46px",
-          borderRadius: 999,
-          background: done ? C.accent : C.card,
-          color: done ? C.navy : C.cream,
-          fontFamily: sans,
-          fontWeight: 700,
-          fontSize: 76,
-          transform: `scale(${pop})`,
-          transformOrigin: "left center",
-          opacity: interpolate(frame, [30, 42], [0, 1], clamp),
-        }}
-      >
+      <div style={{ width: lineW, height: 7, background: C.accent }} />
+      <div style={{ alignSelf: "flex-start", padding: "26px 46px", borderRadius: 999, background: done ? C.accent : C.card, color: done ? C.navy : C.cream, fontFamily: sans, fontWeight: 700, fontSize: 76, transform: `scale(${pop})`, transformOrigin: "left center", opacity: interpolate(frame, [30, 42], [0, 1], clamp) }}>
         {priceTxt}
       </div>
-      <div style={{ position: "absolute", left: 96, top: 1180, width: 880, fontFamily: sans, fontSize: 40, lineHeight: 1.45, color: C.soft, opacity: interpolate(frame, [100, 118], [0, 1], clamp) }}>
+      <div style={{ fontFamily: sans, fontSize: 40, lineHeight: 1.45, color: C.soft, opacity: interpolate(frame, [100, 118], [0, 1], clamp) }}>
         Desde 2025, todos os remédios do programa são gratuitos. Vale receita do SUS ou particular.
       </div>
-    </AbsoluteFill>
+    </Stack>
   );
 };
 
@@ -181,23 +178,21 @@ const Item: React.FC<{ n: number; text: string; delay: number }> = ({ n, text, d
 const WhatToBring: React.FC = () => {
   const frame = useCurrentFrame();
   return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", left: 96, top: 470, fontFamily: sans, fontWeight: 700, fontSize: 32, letterSpacing: 9, color: C.accent, opacity: interpolate(frame, [0, 12], [0, 1], clamp) }}>
-        O QUE LEVAR
-      </div>
-      <div style={{ position: "absolute", left: 96, top: 530, width: 900, fontFamily: serif, fontWeight: 700, fontSize: 100, lineHeight: 1.1, color: C.cream }}>
+    <Stack>
+      <Eyebrow text="O QUE LEVAR" />
+      <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 104, lineHeight: 1.08, color: C.cream }}>
         <Word text="Só" delay={2} />
         <Word text="duas" delay={7} />
         <Word text="coisas" delay={12} />
       </div>
-      <div style={{ position: "absolute", left: 96, top: 760, width: 888 }}>
-        <Item n={1} text="Receita dentro da validade" delay={25} />
-        <Item n={2} text="Documento com foto e CPF" delay={45} />
+      <div>
+        <Item n={1} text="Receita dentro da validade" delay={22} />
+        <Item n={2} text="Documento com foto e CPF" delay={38} />
       </div>
-      <div style={{ position: "absolute", left: 96, top: 1110, width: 880, fontFamily: sans, fontSize: 40, lineHeight: 1.45, color: C.soft, opacity: interpolate(frame, [75, 95], [0, 1], clamp) }}>
+      <div style={{ fontFamily: sans, fontSize: 40, lineHeight: 1.45, color: C.soft, opacity: interpolate(frame, [60, 78], [0, 1], clamp) }}>
         Procure a farmácia com o selo <b style={{ color: C.cream }}>"Aqui tem Farmácia Popular"</b>.
       </div>
-    </AbsoluteFill>
+    </Stack>
   );
 };
 
@@ -219,25 +214,25 @@ const Close: React.FC = () => {
   const chips = ["Pressão alta", "Diabetes", "Colesterol", "Asma", "Rinite", "Osteoporose", "e mais"];
   const cta = spring({ frame: frame - 75, fps, config: { damping: 200 } });
   return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", left: 96, top: 470, fontFamily: sans, fontWeight: 700, fontSize: 32, letterSpacing: 9, color: C.accent }}>QUEM TEM</div>
-      <div style={{ position: "absolute", left: 96, top: 540, width: 900 }}>
+    <Stack>
+      <Eyebrow text="PARA QUEM TEM" />
+      <div>
         {chips.map((c, i) => (
           <Chip key={c} text={c} delay={4 + i * 6} />
         ))}
       </div>
-      <div style={{ position: "absolute", left: 96, top: 1050, width: 888, opacity: cta, transform: `translateY(${(1 - cta) * 40}px)` }}>
-        <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 78, lineHeight: 1.15, color: C.cream }}>
+      <div style={{ opacity: cta, transform: `translateY(${(1 - cta) * 40}px)` }}>
+        <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 80, lineHeight: 1.15, color: C.cream }}>
           Guia completo,
           <br />
           com fonte, no site
         </div>
-        <div style={{ marginTop: 50, height: 130, borderRadius: 65, background: C.cream, color: C.navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: sans, fontWeight: 700, fontSize: 52 }}>
+        <div style={{ marginTop: 44, height: 130, borderRadius: 65, background: C.cream, color: C.navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: sans, fontWeight: 700, fontSize: 52 }}>
           {SITE}
         </div>
-        <div style={{ marginTop: 34, textAlign: "center", fontFamily: sans, fontWeight: 600, fontSize: 32, letterSpacing: 7, color: C.soft }}>LINK NA BIO</div>
+        <div style={{ marginTop: 30, textAlign: "center", fontFamily: sans, fontWeight: 600, fontSize: 32, letterSpacing: 7, color: C.soft }}>LINK NA BIO</div>
       </div>
-    </AbsoluteFill>
+    </Stack>
   );
 };
 
