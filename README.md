@@ -9,7 +9,7 @@ Reels e vídeos da marca **José Paraginski — Médico**, feitos em código com
 
 ## Como os vídeos saem
 
-A cada mudança enviada para o `main`, o GitHub Actions renderiza todos os vídeos e guarda os MP4 em **Actions → Renderizar vídeos → Artifacts → videos** por 30 dias.
+A cada mudança enviada para o `main`, o GitHub Actions renderiza todos os vídeos e guarda os MP4 na pasta `renders/`.
 
 Para rodar no computador: `npm install` e depois `npm run studio` (pré-visualização) ou `npm run render:farmacia`.
 
