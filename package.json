@@ -1,0 +1,22 @@
+{
+  "name": "paraginski-videos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reels e vídeos da marca José Paraginski — Médico, feitos em código com Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "render:farmacia": "remotion render ReelFarmaciaPopular out/reel-farmacia-popular.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.409",
+    "@remotion/google-fonts": "4.0.409",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.409"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
