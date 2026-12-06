@@ -5,6 +5,7 @@ Reels e vídeos da marca **José Paraginski — Médico**, feitos em código com
 - `src/brand.ts`: cores e fontes da marca (as mesmas do site).
 - `src/reels/`: um arquivo por vídeo.
 - `src/Root.tsx`: lista dos vídeos.
+- `reels.txt`: quais vídeos o GitHub renderiza (um ID por linha).
 
 ## Como os vídeos saem
 
